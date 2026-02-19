@@ -1,0 +1,79 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(50)
+  createdAt DateTime @default(now())
+
+  instances Instance[]
+}
+
+model Instance {
+  id        Int      @id @default(autoincrement())
+  phone     String   @db.VarChar(20)
+  accountId Int
+  type      Adapter
+  createdAt DateTime @default(now())
+
+  account Account @relation(fields: [accountId], references: [id])
+  links   Link[]
+
+  @@unique([phone, accountId])
+}
+
+model Link {
+  id             Int      @id @default(autoincrement())
+  initialMessage String
+  saleKeyword    String
+  alias          String   @unique @db.VarChar(20)
+  instanceId     Int
+  createdAt      DateTime @default(now())
+
+  instance Instance @relation(fields: [instanceId], references: [id])
+  leads    Lead[]
+}
+
+model Lead {
+  id          Int       @id @default(autoincrement())
+  site        String?
+  source      String?
+  utm_source  String?
+  utm_medium  String?
+  utm_term    String?
+  gclid       String?
+  wbraid      String?
+  gbraid      String?
+  ip          String?
+  name        String?
+  phone       String?
+  email       String?
+  jid         String?
+  convertedAt DateTime?
+  linkId      Int
+  createdAt   DateTime  @default(now())
+
+  link  Link   @relation(fields: [linkId], references: [id])
+  sales Sale[]
+}
+
+model Sale {
+  id        Int      @id @default(autoincrement())
+  leadId    Int
+  amount    Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id])
+}
+
+enum Adapter {
+  CUSTOM_EVO
+  HELENA_CRM
+}
