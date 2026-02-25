@@ -1,5 +1,5 @@
 export type IReceivedMessageDTO = {
-  instanceId: number;
+  instanceId: string;
   fromMe: boolean;
   name: string | null;
   jid: string;

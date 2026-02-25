@@ -9,7 +9,7 @@ datasource db {
 }
 
 model Account {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid()) @db.Uuid
   name      String   @db.VarChar(50)
   createdAt DateTime @default(now())
 
@@ -17,9 +17,9 @@ model Account {
 }
 
 model Instance {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid()) @db.Uuid
   phone     String   @db.VarChar(20)
-  accountId Int
+  accountId String   @db.Uuid
   type      Adapter
   createdAt DateTime @default(now())
 
@@ -30,11 +30,11 @@ model Instance {
 }
 
 model Link {
-  id             Int      @id @default(autoincrement())
+  id             String   @id @default(uuid()) @db.Uuid
   initialMessage String
   saleKeyword    String
   alias          String   @unique @db.VarChar(20)
-  instanceId     Int
+  instanceId     String   @db.Uuid
   createdAt      DateTime @default(now())
 
   instance Instance @relation(fields: [instanceId], references: [id])
@@ -42,7 +42,8 @@ model Link {
 }
 
 model Lead {
-  id          Int       @id @default(autoincrement())
+  id          String    @id @default(uuid()) @db.Uuid
+  leadId      Int       @default(autoincrement())
   site        String?
   source      String?
   utm_source  String?
@@ -57,7 +58,7 @@ model Lead {
   email       String?
   jid         String?
   convertedAt DateTime?
-  linkId      Int
+  linkId      String    @db.Uuid
   createdAt   DateTime  @default(now())
 
   link  Link   @relation(fields: [linkId], references: [id])
@@ -65,8 +66,8 @@ model Lead {
 }
 
 model Sale {
-  id        Int      @id @default(autoincrement())
-  leadId    Int
+  id        String   @id @default(uuid()) @db.Uuid
+  leadId    String   @db.Uuid
   amount    Decimal  @db.Decimal(10, 2)
   createdAt DateTime @default(now())
 

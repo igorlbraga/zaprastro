@@ -81,7 +81,7 @@ async function TrackComponent({
   }
   const message = `${link.initialMessage}\n\nCódigo: ${encode(
     "R",
-    lead.id
+    lead.leadId,
   ).toUpperCase()}`;
 
   const redirectUrl = new URL("/send", "https://api.whatsapp.com");
